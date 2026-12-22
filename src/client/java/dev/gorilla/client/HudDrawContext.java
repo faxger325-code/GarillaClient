@@ -30,7 +30,7 @@ public final class HudDrawContext {
         if (current == null) return;
         int bg = down ? 0xFF7651B8 : 0xB8201D2B;
         current.fill(x, y, x + width, y + 20, bg);
-        current.drawBorder(x, y, width, 20, 0xFFB99BEE);
+        drawBorder(x, y, width, 20, 0xFFB99BEE);
         int textWidth = client.textRenderer.getWidth(label);
         current.drawTextWithShadow(client.textRenderer, label, x + (width - textWidth) / 2, y + 6, 0xFFFFFFFF);
     }
@@ -41,7 +41,7 @@ public final class HudDrawContext {
         int x = (client.getWindow().getScaledWidth() - width) / 2;
         int y = 12;
         current.fill(x, y, x + width, y + 34, 0xD91B1726);
-        current.drawBorder(x, y, width, 34, 0xFF9569FF);
+        drawBorder(x, y, width, 34, 0xFF9569FF);
         current.drawTextWithShadow(client.textRenderer, target.getDisplayName(), x + 7, y + 5, 0xFFFFFFFF);
         float max = Math.max(1.0F, target.getMaxHealth());
         float ratio = Math.max(0.0F, Math.min(1.0F, target.getHealth() / max));
@@ -52,6 +52,14 @@ public final class HudDrawContext {
         current.drawTextWithShadow(client.textRenderer,
                 String.format(java.util.Locale.ROOT, "%.1f / %.1f", target.getHealth(), max),
                 x + 7, y + 27, 0xFFE2D8F2);
+    }
+
+    private static void drawBorder(int x, int y, int width, int height, int color) {
+        if (current == null || width <= 0 || height <= 0) return;
+        current.fill(x, y, x + width, y + 1, color);
+        current.fill(x, y + height - 1, x + width, y + height, color);
+        current.fill(x, y, x + 1, y + height, color);
+        current.fill(x + width - 1, y, x + width, y + height, color);
     }
 
     public static void drawCrosshair(MinecraftClient client) {
