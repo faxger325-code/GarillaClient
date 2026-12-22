@@ -3,7 +3,7 @@
   "id": "gorilla_client",
   "version": "${version}",
   "name": "Gorilla Client",
-  "description": "A client-side visual customization mod for Minecraft 1.21.4.",
+  "description": "A standalone client-side visual and quality-of-life client for Minecraft 1.21.11.",
   "authors": ["Gorilla Team"],
   "license": "All-Rights-Reserved",
   "environment": "client",
@@ -12,8 +12,8 @@
   },
   "mixins": ["gorilla_client.mixins.json"],
   "depends": {
-    "fabricloader": ">=0.16.9",
-    "minecraft": "1.21.4",
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
     "java": ">=21",
     "fabric-api": "*"
   }
