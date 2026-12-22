@@ -46,7 +46,9 @@ public final class HudDrawContext {
         float max = Math.max(1.0F, target.getMaxHealth());
         float ratio = Math.max(0.0F, Math.min(1.0F, target.getHealth() / max));
         current.fill(x + 7, y + 21, x + width - 7, y + 27, 0xFF493F55);
-        current.fill(x + 7, y + 21, x + 7 + Math.round((width - 14) * ratio), y + 27, 0xFF9B70E8);
+        int healthColor = FeatureRegistry.enabled("hit_color") && target.hurtTime > 0
+                ? 0xFFFF4E6A : 0xFF9B70E8;
+        current.fill(x + 7, y + 21, x + 7 + Math.round((width - 14) * ratio), y + 27, healthColor);
         current.drawTextWithShadow(client.textRenderer,
                 String.format(java.util.Locale.ROOT, "%.1f / %.1f", target.getHealth(), max),
                 x + 7, y + 27, 0xFFE2D8F2);
