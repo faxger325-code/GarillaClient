@@ -66,7 +66,7 @@ func get_target() -> Dictionary:
 func mine_block() -> void:
 	var hit := get_target()
 	if hit and hit.collider is StaticBody3D and hit.collider.has_meta("voxel"):
-		hit.collider.queue_free()
+		world.call("remove_block", hit.collider)
 
 func place_block() -> void:
 	var hit := get_target()
