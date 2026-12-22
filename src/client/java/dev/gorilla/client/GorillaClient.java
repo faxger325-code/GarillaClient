@@ -34,6 +34,7 @@ public final class GorillaClient implements ClientModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             CpsCounter.tick(client);
+            TimeWeatherController.tick(client);
             while (openMenuKey.wasPressed()) {
                 if (client.currentScreen == null) {
                     client.setScreen(new GorillaScreen());
