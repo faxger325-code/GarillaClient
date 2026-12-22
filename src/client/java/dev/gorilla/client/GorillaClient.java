@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
+import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -23,20 +24,20 @@ public final class GorillaClient implements ClientModInitializer {
         FeatureRegistry.registerDefaults();
         ClientConfig.load();
         WaypointManager.load();
-        HudOverlay.register();
         HitEffects.register();
 
+        KeyBinding.Category category = KeyBinding.Category.create(Identifier.of(MOD_ID, "main"));
         openMenuKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.gorilla_client.open_menu", InputUtil.Type.KEYSYM,
-                GLFW.GLFW_KEY_RIGHT_SHIFT, "category.gorilla_client"
+                GLFW.GLFW_KEY_RIGHT_SHIFT, category
         ));
         zoomKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.gorilla_client.zoom", InputUtil.Type.KEYSYM,
-                GLFW.GLFW_KEY_C, "category.gorilla_client"
+                GLFW.GLFW_KEY_C, category
         ));
         freelookKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.gorilla_client.freelook", InputUtil.Type.KEYSYM,
-                GLFW.GLFW_KEY_LEFT_ALT, "category.gorilla_client"
+                GLFW.GLFW_KEY_LEFT_ALT, category
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
