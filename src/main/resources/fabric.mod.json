@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "gorilla_client",
+  "version": "${version}",
+  "name": "Gorilla Client",
+  "description": "A client-side visual customization mod for Minecraft 1.21.4.",
+  "authors": ["Gorilla Team"],
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.gorilla.client.GorillaClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.9",
+    "minecraft": "1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
