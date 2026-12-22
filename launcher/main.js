@@ -8,11 +8,11 @@ const { Client } = require("minecraft-launcher-core");
 const { Auth } = require("msmc");
 
 const OWNER = "faxger325-code";
-const REPO = "GarillaClient";
+const REPO = "GorillaClient";
 const RELEASE_API = `https://api.github.com/repos/${OWNER}/${REPO}/releases/latest`;
-const MC_VERSION = "1.21.4";
-const FABRIC_LOADER = "0.16.9";
-const MOD_FILE = "gorilla-client-1.21.4.jar";
+const MC_VERSION = "1.21.11";
+const FABRIC_LOADER = "0.18.1";
+const MOD_FILE = "gorilla-client-1.21.11.jar";
 let account = null;
 let gameProcess = null;
 let mainWindow = null;
