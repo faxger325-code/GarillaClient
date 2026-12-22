@@ -19,11 +19,11 @@ public final class HitEffects {
             if (target == player || !target.isAlive()) return false;
             for (int i = 0; i < 7; i++) {
                 double ox = (client.world.getRandom().nextDouble() - 0.5) * target.getWidth();
-                double oy = client.world.random.nextDouble() * target.getHeight();
-                double oz = (client.world.random.nextDouble() - 0.5) * target.getWidth();
-                client.world.addParticle(ParticleTypes.CRIT,
+                double oy = client.world.getRandom().nextDouble() * target.getHeight();
+                double oz = (client.world.getRandom().nextDouble() - 0.5) * target.getWidth();
+                client.world.addParticleClient(ParticleTypes.CRIT,
                         target.getX() + ox, target.getY() + oy, target.getZ() + oz,
-                        ox * 0.08, 0.08 + client.world.random.nextDouble() * 0.08, oz * 0.08);
+                        ox * 0.08, 0.08 + client.world.getRandom().nextDouble() * 0.08, oz * 0.08);
             }
             return false;
         });
