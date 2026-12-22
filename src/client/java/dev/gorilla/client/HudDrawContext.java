@@ -3,6 +3,7 @@ package dev.gorilla.client;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.item.ItemStack;
+import net.minecraft.entity.LivingEntity;
 
 public final class HudDrawContext {
     private static DrawContext current;
@@ -26,6 +27,23 @@ public final class HudDrawContext {
         current.drawBorder(x, y, width, 20, 0xFFB99BEE);
         int textWidth = client.textRenderer.getWidth(label);
         current.drawTextWithShadow(client.textRenderer, label, x + (width - textWidth) / 2, y + 6, 0xFFFFFFFF);
+    }
+
+    public static void drawTarget(MinecraftClient client, LivingEntity target) {
+        if (current == null) return;
+        int width = 142;
+        int x = (client.getWindow().getScaledWidth() - width) / 2;
+        int y = 12;
+        current.fill(x, y, x + width, y + 34, 0xD91B1726);
+        current.drawBorder(x, y, width, 34, 0xFF9569FF);
+        current.drawTextWithShadow(client.textRenderer, target.getDisplayName(), x + 7, y + 5, 0xFFFFFFFF);
+        float max = Math.max(1.0F, target.getMaxHealth());
+        float ratio = Math.max(0.0F, Math.min(1.0F, target.getHealth() / max));
+        current.fill(x + 7, y + 21, x + width - 7, y + 27, 0xFF493F55);
+        current.fill(x + 7, y + 21, x + 7 + Math.round((width - 14) * ratio), y + 27, 0xFF9B70E8);
+        current.drawTextWithShadow(client.textRenderer,
+                String.format(java.util.Locale.ROOT, "%.1f / %.1f", target.getHealth(), max),
+                x + 7, y + 27, 0xFFE2D8F2);
     }
 
     public static void drawCrosshair(MinecraftClient client) {
