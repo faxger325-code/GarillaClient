@@ -10,7 +10,9 @@
     "HeldItemRendererMixin",
     "CameraMixin",
     "MouseMixin",
-    "BlockOverlayMixin"
+    "BlockOverlayMixin",
+    "PlayerEntityRendererMixin",
+    "ClientPlayNetworkHandlerMixin"
   ],
   "injectors": {
     "defaultRequire": 1
