@@ -7,7 +7,9 @@
     "InGameHudMixin",
     "LightmapTextureManagerMixin",
     "WorldRendererMixin",
-    "HeldItemRendererMixin"
+    "HeldItemRendererMixin",
+    "CameraMixin",
+    "MouseMixin"
   ],
   "injectors": {
     "defaultRequire": 1
