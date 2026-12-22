@@ -39,6 +39,10 @@ public final class GorillaScreen extends Screen {
             }).dimensions(x, y, columnWidth, 20).build());
         }
 
+        addDrawableChild(ButtonWidget.builder(Text.literal("Add Waypoint"), button ->
+                        WaypointManager.addCurrent(net.minecraft.client.MinecraftClient.getInstance()))
+                .dimensions(left + 18, top + PANEL_HEIGHT - 30, 120, 20).build());
+
         addDrawableChild(ButtonWidget.builder(Text.literal("Close"), button -> close())
                 .dimensions(left + PANEL_WIDTH - 92, top + PANEL_HEIGHT - 30, 74, 20)
                 .build());
