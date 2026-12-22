@@ -26,12 +26,16 @@ public final class ClientConfig {
         for (Feature feature : FeatureRegistry.all()) {
             feature.setEnabled(Boolean.parseBoolean(VALUES.getProperty("module." + feature.id(), "false")));
         }
+        CombatSettings.load(VALUES.getProperty("combat.target_range"),
+                VALUES.getProperty("combat.target_fov"));
     }
 
     public static void save() {
         for (Feature feature : FeatureRegistry.all()) {
             VALUES.setProperty("module." + feature.id(), Boolean.toString(feature.isEnabled()));
         }
+        VALUES.setProperty("combat.target_range", CombatSettings.rangeLabel());
+        VALUES.setProperty("combat.target_fov", CombatSettings.fovLabel());
         try {
             Files.createDirectories(FILE.getParent());
             try (OutputStream output = Files.newOutputStream(FILE)) {
