@@ -24,22 +24,22 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.12"
+          gradle-version: "9.4.1"
       - name: Build mod
         run: gradle build
       - name: Prepare release JAR
         if: startsWith(github.ref, 'refs/tags/')
         run: |
           mkdir -p release
-          find build/libs -maxdepth 1 -type f -name 'gorilla-client-*.jar' ! -name '*-sources.jar' ! -name '*-dev.jar' -exec cp {} release/GorillaClient-Minecraft-1.21.4.jar \;
+          find build/libs -maxdepth 1 -type f -name 'gorilla-client-*.jar' ! -name '*-sources.jar' ! -name '*-dev.jar' -exec cp {} release/GorillaClient-Minecraft-1.21.11.jar \;
       - name: Upload JAR artifact
         uses: actions/upload-artifact@v4
         with:
-          name: GorillaClient-Minecraft-1.21.4
+          name: GorillaClient-Minecraft-1.21.11
           path: build/libs/*.jar
       - name: Publish GitHub Release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: release/GorillaClient-Minecraft-1.21.4.jar
+          files: release/GorillaClient-Minecraft-1.21.11.jar
           generate_release_notes: true
