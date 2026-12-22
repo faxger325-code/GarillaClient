@@ -132,17 +132,56 @@ async function installMod() {
   return { installed: true, destination: dest, release: release.tag, bytes: data.length };
 }
 
-async function signIn() {
-  const auth = new Auth("select_account");
-  const xbox = await auth.launch("electron");
-  const session = await xbox.getMinecraft();
-  const owned = await session.entitlements();
-  if (!owned.some(x => x === "game_minecraft" || x === "product_minecraft")) {
-    account = null;
-    throw new Error("У этого Microsoft-аккаунта не найдена лицензия Minecraft Java.");
+function authErrorText(value) {
+  if (typeof value === "string") return value;
+  if (value instanceof Error) return value.message || value.name;
+  if (value && typeof value === "object") {
+    for (const key of ["message", "error_description", "reason", "error", "code"]) {
+      if (typeof value[key] === "string" && value[key]) return value[key];
+    }
+    try {
+      return JSON.stringify(value, (key, item) =>
+        /token|secret|authorization|cookie/i.test(key) ? "[скрыто]" : item
+      ).slice(0, 1200);
+    } catch {}
   }
-  account = session;
-  return { signedIn: true, player: account.profile.name };
+  return String(value);
+}
+
+async function signIn() {
+  let stage = "подготовка авторизации";
+  account = null;
+  try {
+    const auth = new Auth("select_account");
+    auth.on("load", (asset, message) => {
+      stage = typeof message === "string" && message ? message : String(asset);
+      log("Microsoft: " + stage);
+    });
+
+    stage = "открытие окна Microsoft";
+    const xbox = await auth.launch("electron");
+
+    stage = "получение профиля Minecraft";
+    const session = await xbox.getMinecraft();
+
+    stage = "проверка лицензии Minecraft Java";
+    const owned = await session.entitlements();
+    if (!owned.some(x => x === "game_minecraft" || x === "product_minecraft")) {
+      throw new Error("У этого Microsoft-аккаунта не найдена лицензия Minecraft Java.");
+    }
+
+    if (!session.profile?.name) {
+      throw new Error("Microsoft вернула пустой профиль Minecraft.");
+    }
+    account = session;
+    log("Microsoft: вход выполнен для " + account.profile.name);
+    return { signedIn: true, player: account.profile.name };
+  } catch (error) {
+    account = null;
+    const details = authErrorText(error);
+    log("Ошибка авторизации (" + stage + "): " + details);
+    throw new Error("Не удалось выполнить вход (" + stage + "): " + details);
+  }
 }
 
 function javaExecutable() {
