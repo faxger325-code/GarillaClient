@@ -14,6 +14,7 @@ public final class GorillaClient implements ClientModInitializer {
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
     private static KeyBinding openMenuKey;
     private static KeyBinding zoomKey;
+    private static KeyBinding freelookKey;
     private static boolean zoomApplied;
     private static int previousFov = 70;
 
@@ -33,10 +34,16 @@ public final class GorillaClient implements ClientModInitializer {
                 "key.gorilla_client.zoom", InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_C, "category.gorilla_client"
         ));
+        freelookKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.gorilla_client.freelook", InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_LEFT_ALT, "category.gorilla_client"
+        ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             CpsCounter.tick(client);
             TimeWeatherController.tick(client);
+            FreeLookController.tick(client, client.player != null && client.currentScreen == null
+                    && FeatureRegistry.enabled("freelook") && freelookKey.isPressed());
             while (openMenuKey.wasPressed()) {
                 if (client.currentScreen == null) {
                     client.setScreen(new GorillaScreen());
