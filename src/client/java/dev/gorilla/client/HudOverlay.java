@@ -4,6 +4,8 @@ import net.fabricmc.fabric.api.client.rendering.v1.HudLayerRegistrationCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.IdentifiedLayer;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.PlayerListEntry;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
@@ -75,6 +77,12 @@ public final class HudOverlay {
         }
 
         if (FeatureRegistry.enabled("custom_crosshair")) HudDrawContext.drawCrosshair(client);
+
+        if (FeatureRegistry.enabled("target_hud")
+                && client.crosshairTarget instanceof EntityHitResult hit
+                && hit.getEntity() instanceof LivingEntity target) {
+            HudDrawContext.drawTarget(client, target);
+        }
     }
 
     private static void drawKey(MinecraftClient client, String label, int key, int x, int y) {
