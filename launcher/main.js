@@ -48,6 +48,31 @@ function request(url, headers = {}) {
 function gameDir() {
   return path.join(app.getPath("appData"), ".gorilla", "minecraft");
 }
+
+function ensureGameDirectories() {
+  const root = gameDir();
+  const directories = [
+    root,
+    "versions",
+    "libraries",
+    "assets",
+    path.join("assets", "indexes"),
+    path.join("assets", "objects"),
+    "mods",
+    "config",
+    "resourcepacks",
+    "shaderpacks",
+    "saves",
+    "screenshots",
+    "logs",
+    "crash-reports"
+  ];
+  for (const relative of directories) {
+    fs.mkdirSync(relative === root ? root : path.join(root, relative), { recursive: true });
+  }
+  return root;
+}
+
 function modsDir() {
   return path.join(gameDir(), "mods");
 }
@@ -144,8 +169,7 @@ async function verifyJava() {
 }
 
 async function installFabric() {
-  const root = gameDir();
-  fs.mkdirSync(root, { recursive: true });
+  const root = ensureGameDirectories();
   if (isNonEmptyFile(fabricProfilePath())) {
     log("Fabric " + FABRIC_LOADER + " уже установлен.");
     return { installed: true, root, alreadyInstalled: true };
@@ -161,7 +185,7 @@ async function installFabric() {
 
   const java = await verifyJava();
   await new Promise((resolve, reject) => {
-    const child = spawn(java, ["-jar", jar, "client", "-dir", root, "-mcversion", MC_VERSION, "-loader", FABRIC_LOADER, "-noprofile"], { windowsHide: true });
+    const child = spawn(java, ["-jar", jar, "client", "-dir", root, "-mcversion", MC_VERSION, "-loader", FABRIC_LOADER], { windowsHide: true });
     let stderr = "";
     child.stdout.on("data", d => { const s = d.toString(); log(s.trim()); });
     child.stderr.on("data", d => { stderr += d.toString(); log(d.toString().trim()); });
@@ -180,9 +204,11 @@ async function installClient() {
   if (busy) throw new Error("Операция уже выполняется.");
   busy = true;
   try {
+    const root = ensureGameDirectories();
+    log("Создал папки Minecraft в " + root);
     await installMod();
     await installFabric();
-    return { installed: true, gameDir: gameDir() };
+    return { installed: true, gameDir: root };
   } finally {
     busy = false;
   }
@@ -195,6 +221,7 @@ async function launchGame() {
   if (!isNonEmptyFile(fabricProfilePath())) throw new Error("Fabric не установлен. Нажми DOWNLOAD для восстановления установки.");
 
   const java = await verifyJava();
+  ensureGameDirectories();
   log("Подготавливаю Minecraft " + MC_VERSION + "…");
   const launcher = new Client();
   launcher.on("debug", line => log(line));
@@ -227,6 +254,7 @@ function createWindow() {
 }
 
 app.whenReady().then(() => {
+  ensureGameDirectories();
   ipcMain.handle("gorilla:install", installClient);
   ipcMain.handle("gorilla:signin", signIn);
   ipcMain.handle("gorilla:launch", launchGame);
@@ -235,7 +263,7 @@ app.whenReady().then(() => {
     return shell.openPath(modsDir());
   });
   ipcMain.handle("gorilla:open-game-folder", () => {
-    fs.mkdirSync(gameDir(), { recursive: true });
+    ensureGameDirectories();
     return shell.openPath(gameDir());
   });
   ipcMain.handle("gorilla:status", status);
