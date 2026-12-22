@@ -8,10 +8,9 @@
   "license": "All-Rights-Reserved",
   "environment": "client",
   "entrypoints": {
-    "client": [
-      "dev.gorilla.client.GorillaClient"
-    ]
+    "client": ["dev.gorilla.client.GorillaClient"]
   },
+  "mixins": ["gorilla_client.mixins.json"],
   "depends": {
     "fabricloader": ">=0.16.9",
     "minecraft": "1.21.4",
