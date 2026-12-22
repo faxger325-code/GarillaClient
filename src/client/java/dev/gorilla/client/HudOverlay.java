@@ -1,7 +1,7 @@
 package dev.gorilla.client;
 
-import net.fabricmc.fabric.api.client.rendering.v1.HudLayerRegistrationCallback;
-import net.fabricmc.fabric.api.client.rendering.v1.IdentifiedLayer;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.PlayerListEntry;
 import net.minecraft.entity.LivingEntity;
@@ -18,15 +18,14 @@ public final class HudOverlay {
     private HudOverlay() {}
 
     public static void register() {
-        HudLayerRegistrationCallback.EVENT.register(drawer ->
-                drawer.attachLayerAfter(IdentifiedLayer.CROSSHAIR, LAYER_ID, (context, tickCounter) -> {
-                    HudDrawContext.begin(context);
-                    try {
-                        render();
-                    } finally {
-                        HudDrawContext.end();
-                    }
-                }));
+        HudElementRegistry.attachElementAfter(VanillaHudElements.CROSSHAIR, LAYER_ID, (context, tickCounter) -> {
+            HudDrawContext.begin(context);
+            try {
+                render();
+            } finally {
+                HudDrawContext.end();
+            }
+        });
     }
 
     private static void render() {
