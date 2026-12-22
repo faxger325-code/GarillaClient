@@ -25,7 +25,6 @@ public final class FeatureRegistry {
         add("armor_hud", "Armor HUD", "HUD");
         add("coordinates", "Coordinates", "HUD");
         add("waypoints", "Waypoints", "World");
-        add("no_fog", "No Fog", "World");
         add("hit_particles", "Hit Particles", "Combat Visuals");
         add("hit_color", "Hit Color", "Combat Visuals");
         add("low_fire", "Low Fire", "Render");
