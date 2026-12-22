@@ -74,6 +74,13 @@ func add_block(grid_position: Vector3i, block_type: int = 0) -> void:
 	add_child(body)
 	blocks[grid_position] = body
 
+func remove_block(body: StaticBody3D) -> void:
+	for grid_position in blocks:
+		if blocks[grid_position] == body:
+			blocks.erase(grid_position)
+			body.queue_free()
+			return
+
 func _setup_player() -> void:
 	player = CharacterBody3D.new()
 	player.set_script(PlayerScript)
