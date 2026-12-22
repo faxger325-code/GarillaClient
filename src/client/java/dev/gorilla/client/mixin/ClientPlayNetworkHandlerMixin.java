@@ -27,7 +27,7 @@ public abstract class ClientPlayNetworkHandlerMixin {
             double vx = Math.cos(angle) * 0.12;
             double vz = Math.sin(angle) * 0.12;
             double y = player.getY() + 0.6 + client.world.getRandom().nextDouble() * 1.2;
-            client.world.addParticle(ParticleTypes.TOTEM_OF_UNDYING,
+            client.world.addImportantParticleClient(ParticleTypes.TOTEM_OF_UNDYING, false,
                     player.getX() + Math.cos(angle) * radius, y,
                     player.getZ() + Math.sin(angle) * radius, vx, 0.08, vz);
         }
