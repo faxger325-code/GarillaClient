@@ -6,7 +6,6 @@ import net.minecraft.item.ItemStack;
 
 public final class HudDrawContext {
     private static DrawContext current;
-
     private HudDrawContext() {}
 
     static void begin(DrawContext context) { current = context; }
@@ -27,5 +26,16 @@ public final class HudDrawContext {
         current.drawBorder(x, y, width, 20, 0xFFB99BEE);
         int textWidth = client.textRenderer.getWidth(label);
         current.drawTextWithShadow(client.textRenderer, label, x + (width - textWidth) / 2, y + 6, 0xFFFFFFFF);
+    }
+
+    public static void drawCrosshair(MinecraftClient client) {
+        if (current == null) return;
+        int cx = client.getWindow().getScaledWidth() / 2;
+        int cy = client.getWindow().getScaledHeight() / 2;
+        int color = 0xFFE6D9FF;
+        current.fill(cx - 6, cy, cx - 2, cy + 1, color);
+        current.fill(cx + 2, cy, cx + 6, cy + 1, color);
+        current.fill(cx, cy - 6, cx + 1, cy - 2, color);
+        current.fill(cx, cy + 2, cx + 1, cy + 6, color);
     }
 }
