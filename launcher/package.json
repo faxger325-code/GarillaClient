@@ -1,0 +1,27 @@
+{
+  "name": "gorilla-client-launcher",
+  "version": "1.0.0",
+  "description": "Windows launcher for Gorilla Client Minecraft 1.21.4",
+  "main": "main.js",
+  "author": "Gorilla Client",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "35.1.5",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "dev.gorilla.launcher",
+    "productName": "Gorilla Client",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "index.html", "renderer.js"],
+    "asar": true,
+    "win": {
+      "target": [{ "target": "portable", "arch": ["x64"] }],
+      "artifactName": "GorillaClient-Launcher-${version}-Windows.exe"
+    }
+  }
+}
