@@ -2,8 +2,8 @@ package dev.gorilla.client;
 
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
-import net.minecraft.item.ItemStack;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.item.ItemStack;
 
 public final class HudDrawContext {
     private static DrawContext current;
@@ -14,6 +14,12 @@ public final class HudDrawContext {
 
     public static void drawText(MinecraftClient client, String text, int x, int y) {
         if (current != null) current.drawTextWithShadow(client.textRenderer, text, x, y, 0xFFF2ECFF);
+    }
+
+    public static void drawRightText(MinecraftClient client, String text, int y) {
+        if (current == null) return;
+        int x = client.getWindow().getScaledWidth() - client.textRenderer.getWidth(text) - 8;
+        current.drawTextWithShadow(client.textRenderer, text, x, y, 0xFFDCCBFF);
     }
 
     public static void drawItem(MinecraftClient client, ItemStack stack, int x, int y) {
