@@ -2,6 +2,7 @@ const { app, BrowserWindow, ipcMain, shell } = require("electron");
 const fs = require("node:fs");
 const path = require("node:path");
 const https = require("node:https");
+const crypto = require("node:crypto");
 const { spawn } = require("node:child_process");
 const { Client } = require("minecraft-launcher-core");
 const { Auth } = require("msmc");
@@ -152,19 +153,74 @@ function javaExecutable() {
   return "java";
 }
 
-async function verifyJava() {
-  const java = javaExecutable();
-  const output = await new Promise((resolve, reject) => {
+async function javaVersion(java) {
+  return new Promise((resolve, reject) => {
     const child = spawn(java, ["-version"], { windowsHide: true });
-    let text = "";
-    child.stdout.on("data", d => text += d.toString());
-    child.stderr.on("data", d => text += d.toString());
-    child.on("error", () => reject(new Error("Java 21 не найдена. Установи Java 21 и повтори запуск.")));
-    child.on("close", code => code === 0 ? resolve(text) : reject(new Error("Не удалось проверить Java. Нужна Java 21.")));
+    let output = "";
+    child.stdout.on("data", d => output += d.toString());
+    child.stderr.on("data", d => output += d.toString());
+    child.on("error", () => reject(new Error("Не удалось запустить Java.")));
+    child.on("close", code => {
+      if (code !== 0) return reject(new Error("Java завершилась с ошибкой."));
+      const match = output.match(/version "(\d+)(?:\.(\d+))?/);
+      resolve(match ? Number(match[1]) : 0);
+    });
   });
-  const match = output.match(/version "(\d+)(?:\.(\d+))?/);
-  const major = match ? Number(match[1]) : 0;
-  if (major < 21) throw new Error("Для Minecraft 1.21.11 нужна Java 21 или новее. Найдена версия: " + (match?.[0] || "неизвестно"));
+}
+
+async function verifyJava() {
+  const candidates = [];
+  if (process.env.JAVA_HOME) candidates.push(path.join(process.env.JAVA_HOME, "bin", "java.exe"));
+  candidates.push("java");
+  for (const candidate of candidates) {
+    try { if (await javaVersion(candidate) >= 21) return candidate; } catch {}
+  }
+
+  const runtimeRoot = path.join(app.getPath("userData"), "runtime-java21");
+  const marker = path.join(runtimeRoot, "java-path.txt");
+  if (fs.existsSync(marker)) {
+    const saved = fs.readFileSync(marker, "utf8").trim();
+    try { if (saved && await javaVersion(saved) >= 21) return saved; } catch {}
+  }
+
+  log("Java 21 не найдена. Загружаю портативную Java автоматически…");
+  const api = "https://api.adoptium.net/v3/assets/latest/21/hotspot?architecture=x64&image_type=jre&os=windows&vendor=eclipse";
+  const assets = JSON.parse((await request(api, { Accept: "application/json" })).toString("utf8"));
+  const pkg = assets?.[0]?.binary?.package;
+  if (!pkg?.link || !pkg?.checksum) throw new Error("Adoptium не вернул проверенный архив Java 21.");
+  const archive = await request(pkg.link);
+  const digest = crypto.createHash("sha256").update(archive).digest("hex");
+  if (digest.toLowerCase() !== pkg.checksum.toLowerCase()) throw new Error("Контрольная сумма Java 21 не совпала. Загрузка отменена.");
+
+  fs.mkdirSync(runtimeRoot, { recursive: true });
+  const zipPath = path.join(runtimeRoot, "java21.zip");
+  const extractPath = path.join(runtimeRoot, "unpacked");
+  fs.writeFileSync(zipPath, archive);
+  fs.rmSync(extractPath, { recursive: true, force: true });
+  fs.mkdirSync(extractPath, { recursive: true });
+  await new Promise((resolve, reject) => {
+    const ps = spawn("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command",
+      "Expand-Archive -LiteralPath '" + zipPath.replace(/'/g, "''") + "' -DestinationPath '" + extractPath.replace(/'/g, "''") + "' -Force"], { windowsHide: true });
+    let err = "";
+    ps.stderr.on("data", d => err += d.toString());
+    ps.on("error", reject);
+    ps.on("close", code => code === 0 ? resolve() : reject(new Error("Не удалось распаковать Java 21: " + err.slice(-500))));
+  });
+
+  function findJava(dir, depth = 0) {
+    if (depth > 4) return null;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isFile() && entry.name.toLowerCase() === "java.exe" && path.basename(path.dirname(full)).toLowerCase() === "bin") return full;
+      if (entry.isDirectory()) { const found = findJava(full, depth + 1); if (found) return found; }
+    }
+    return null;
+  }
+  const java = findJava(extractPath);
+  if (!java || await javaVersion(java) < 21) throw new Error("Загруженный runtime Java 21 не прошёл проверку.");
+  fs.writeFileSync(marker, java, "utf8");
+  try { fs.unlinkSync(zipPath); } catch {}
+  log("Портативная Java 21 установлена.");
   return java;
 }
 
