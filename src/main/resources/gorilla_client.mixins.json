@@ -9,7 +9,8 @@
     "WorldRendererMixin",
     "HeldItemRendererMixin",
     "CameraMixin",
-    "MouseMixin"
+    "MouseMixin",
+    "BlockOverlayMixin"
   ],
   "injectors": {
     "defaultRequire": 1
