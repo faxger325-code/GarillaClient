@@ -72,10 +72,11 @@ public final class HudOverlay {
 
         if (FeatureRegistry.enabled("custom_crosshair")) HudDrawContext.drawCrosshair(client);
 
-        if (FeatureRegistry.enabled("target_hud")) {
+        if (FeatureRegistry.enabled("target_hud") || FeatureRegistry.enabled("target_selector")) {
             LivingEntity target = null;
             if (FeatureRegistry.enabled("target_selector")) {
-                target = CombatTargeting.selectVisiblePlayer(client);
+                PlayerEntity selected = CombatTargeting.selectVisiblePlayer(client);
+                target = selected;
             } else if (client.crosshairTarget instanceof EntityHitResult hit
                     && hit.getEntity() instanceof LivingEntity livingTarget) {
                 target = livingTarget;
