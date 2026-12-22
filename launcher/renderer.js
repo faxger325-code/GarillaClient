@@ -70,7 +70,12 @@ document.getElementById("signin").addEventListener("click",async()=>{
     state.player=result.player;
     report("Вход выполнен: "+result.player);
     await refresh();
-  }catch(e){report("Вход не выполнен: "+e.message);}
+  }catch(e){
+    const detail = e && typeof e.message === "string" ? e.message :
+      typeof e === "string" ? e :
+      e && typeof e === "object" ? JSON.stringify(e) : String(e);
+    report("Вход не выполнен: "+detail);
+  }
   finally{b.disabled=false;}
 });
 
