@@ -1,0 +1,39 @@
+name: Build Windows Launcher
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - "launcher/**"
+      - ".github/workflows/launcher.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  launcher:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: launcher
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: launcher/package-lock.json
+      - name: Install dependencies
+        run: npm install
+      - name: Build portable EXE
+        run: npm run dist:win
+      - name: Upload launcher EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: GorillaClient-Launcher-Windows-x64
+          path: launcher/dist/*.exe
+          if-no-files-found: error
+          retention-days: 30
