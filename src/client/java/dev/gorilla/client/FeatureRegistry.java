@@ -41,5 +41,11 @@ public final class FeatureRegistry {
     }
 
     public static Feature get(String id) { return FEATURES.get(id); }
-    public static Collection<Feature> all() { return Collections.unmodifiableCollection(FEATURES.values()); }
+    public static boolean enabled(String id) {
+        Feature feature = FEATURES.get(id);
+        return feature != null && feature.isEnabled();
+    }
+    public static Collection<Feature> all() {
+        return Collections.unmodifiableCollection(FEATURES.values());
+    }
 }
