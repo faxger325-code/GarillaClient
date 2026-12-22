@@ -1,35 +1,28 @@
 package dev.gorilla.client;
 
-import net.fabricmc.fabric.api.client.rendering.v1.HudLayerRegistrationCallback;
-import net.fabricmc.fabric.api.client.rendering.v1.IdentifiedLayer;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.network.PlayerListEntry;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.Locale;
 
 public final class HudOverlay {
-    private static final Identifier LAYER_ID = Identifier.of(GorillaClient.MOD_ID, "client_hud");
-
     private HudOverlay() {}
 
-    public static void register() {
-        HudLayerRegistrationCallback.EVENT.register(drawer ->
-                drawer.attachLayerAfter(IdentifiedLayer.CROSSHAIR, LAYER_ID, (context, tickCounter) -> {
-                    HudDrawContext.begin(context);
-                    try {
-                        render();
-                    } finally {
-                        HudDrawContext.end();
-                    }
-                }));
+    public static void render(DrawContext context) {
+        HudDrawContext.begin(context);
+        try {
+            renderContent();
+        } finally {
+            HudDrawContext.end();
+        }
     }
 
-    private static void render() {
+    private static void renderContent() {
         MinecraftClient client = MinecraftClient.getInstance();
         if (client.player == null || client.world == null || client.options.hudHidden) return;
         int x = 8;
