@@ -12,7 +12,7 @@ import java.util.List;
 public final class GorillaScreen extends Screen {
     private static final int PANEL_WIDTH = 660;
     private static final int PANEL_HEIGHT = 430;
-    private static final String[] CATEGORIES = {"All", "Render", "Camera", "World", "HUD", "Combat Visuals"};
+    private static final String[] CATEGORIES = {"All", "Render", "Camera", "World", "HUD", "Combat"};
     private final String selectedCategory;
     private final List<Feature> visibleFeatures = new ArrayList<>();
 
@@ -62,6 +62,19 @@ public final class GorillaScreen extends Screen {
             }).dimensions(x, y, columnWidth, 22).build());
         }
 
+        if ("Combat".equals(selectedCategory)) {
+            addDrawableChild(ButtonWidget.builder(rangeButtonText(), button -> {
+                CombatSettings.cycleRange();
+                ClientConfig.save();
+                button.setMessage(rangeButtonText());
+            }).dimensions(left + 18, top + PANEL_HEIGHT - 62, 190, 22).build());
+            addDrawableChild(ButtonWidget.builder(fovButtonText(), button -> {
+                CombatSettings.cycleFov();
+                ClientConfig.save();
+                button.setMessage(fovButtonText());
+            }).dimensions(left + 216, top + PANEL_HEIGHT - 62, 190, 22).build());
+        }
+
         addDrawableChild(ButtonWidget.builder(Text.literal("＋  Add Waypoint"), button ->
                         WaypointManager.addCurrent(MinecraftClient.getInstance()))
                 .dimensions(left + 18, top + PANEL_HEIGHT - 34, 142, 22).build());
@@ -72,6 +85,14 @@ public final class GorillaScreen extends Screen {
 
     private static Text buttonText(Feature feature) {
         return Text.literal((feature.isEnabled() ? "§a●  ON   " : "§7○  OFF  ") + "§f" + feature.name());
+    }
+
+    private static Text rangeButtonText() {
+        return Text.literal("Target range: " + CombatSettings.rangeLabel() + " blocks");
+    }
+
+    private static Text fovButtonText() {
+        return Text.literal("Target FOV: " + CombatSettings.fovLabel() + "°");
     }
 
     @Override
