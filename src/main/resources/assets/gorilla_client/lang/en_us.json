@@ -1,5 +1,6 @@
 {
   "key.gorilla_client.open_menu": "Open Gorilla Client",
   "key.gorilla_client.zoom": "Zoom",
+  "key.gorilla_client.freelook": "Freelook",
   "category.gorilla_client": "Gorilla Client"
 }
