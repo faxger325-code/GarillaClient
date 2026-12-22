@@ -17,6 +17,10 @@ repositories {
 
 loom {
     splitEnvironmentSourceSets()
+    mixin {
+        defaultRefmapName = "gorilla_client.refmap.json"
+        useLegacyMixinAp = true
+    }
     mods {
         gorilla_client {
             sourceSet sourceSets.main
