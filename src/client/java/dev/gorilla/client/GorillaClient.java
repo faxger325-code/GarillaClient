@@ -21,6 +21,7 @@ public final class GorillaClient implements ClientModInitializer {
     public void onInitializeClient() {
         FeatureRegistry.registerDefaults();
         ClientConfig.load();
+        WaypointManager.load();
         HudOverlay.register();
 
         openMenuKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
