@@ -18,7 +18,7 @@ public final class HitEffects {
             Entity target = hit.getEntity();
             if (target == player || !target.isAlive()) return false;
             for (int i = 0; i < 7; i++) {
-                double ox = (client.world.random.nextDouble() - 0.5) * target.getWidth();
+                double ox = (client.world.getRandom().nextDouble() - 0.5) * target.getWidth();
                 double oy = client.world.random.nextDouble() * target.getHeight();
                 double oz = (client.world.random.nextDouble() - 0.5) * target.getWidth();
                 client.world.addParticle(ParticleTypes.CRIT,
