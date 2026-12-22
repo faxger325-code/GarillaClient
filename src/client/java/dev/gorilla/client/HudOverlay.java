@@ -4,6 +4,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.PlayerListEntry;
+import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.item.ItemStack;
@@ -62,11 +63,14 @@ public final class HudOverlay {
         }
 
         if (FeatureRegistry.enabled("armor_hud")) {
+            EquipmentSlot[] armorSlots = {
+                    EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET
+            };
             int startX = client.getWindow().getScaledWidth() / 2 - 78;
             int armorY = client.getWindow().getScaledHeight() - 58;
-            for (int slot = 3; slot >= 0; slot--) {
-                ItemStack stack = client.player.getInventory().getArmorStack(slot);
-                int drawX = startX + (3 - slot) * 20;
+            for (int i = 0; i < armorSlots.length; i++) {
+                ItemStack stack = client.player.getEquippedStack(armorSlots[i]);
+                int drawX = startX + i * 20;
                 if (!stack.isEmpty()) {
                     HudDrawContext.drawItem(client, stack, drawX, armorY);
                     HudDrawContext.drawText(client,
