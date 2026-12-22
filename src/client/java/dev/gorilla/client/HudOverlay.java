@@ -4,6 +4,7 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.network.PlayerListEntry;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.item.ItemStack;
 import org.lwjgl.glfw.GLFW;
@@ -71,10 +72,15 @@ public final class HudOverlay {
 
         if (FeatureRegistry.enabled("custom_crosshair")) HudDrawContext.drawCrosshair(client);
 
-        if (FeatureRegistry.enabled("target_hud")
-                && client.crosshairTarget instanceof EntityHitResult hit
-                && hit.getEntity() instanceof LivingEntity target) {
-            HudDrawContext.drawTarget(client, target);
+        if (FeatureRegistry.enabled("target_hud")) {
+            LivingEntity target = null;
+            if (FeatureRegistry.enabled("target_selector")) {
+                target = CombatTargeting.selectVisiblePlayer(client);
+            } else if (client.crosshairTarget instanceof EntityHitResult hit
+                    && hit.getEntity() instanceof LivingEntity livingTarget) {
+                target = livingTarget;
+            }
+            if (target != null) HudDrawContext.drawTarget(client, target);
         }
         WaypointManager.render(client);
     }
