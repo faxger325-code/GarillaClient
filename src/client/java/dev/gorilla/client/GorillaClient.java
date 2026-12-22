@@ -23,6 +23,7 @@ public final class GorillaClient implements ClientModInitializer {
         ClientConfig.load();
         WaypointManager.load();
         HudOverlay.register();
+        HitEffects.register();
 
         openMenuKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.gorilla_client.open_menu", InputUtil.Type.KEYSYM,
