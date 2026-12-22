@@ -6,7 +6,8 @@
   "client": [
     "InGameHudMixin",
     "LightmapTextureManagerMixin",
-    "WorldRendererMixin"
+    "WorldRendererMixin",
+    "HeldItemRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
