@@ -17,3 +17,5 @@ install.addEventListener("click", async () => {
 });
 document.getElementById("launch").addEventListener("click", () => window.gorilla.openMinecraft());
 document.getElementById("mods").addEventListener("click", () => window.gorilla.openMods());
+
+// Build marker: trigger Windows launcher packaging workflow.
