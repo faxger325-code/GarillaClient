@@ -83,6 +83,7 @@ public final class HudOverlay {
                 && hit.getEntity() instanceof LivingEntity target) {
             HudDrawContext.drawTarget(client, target);
         }
+        WaypointManager.render(client);
     }
 
     private static void drawKey(MinecraftClient client, String label, int key, int x, int y) {
