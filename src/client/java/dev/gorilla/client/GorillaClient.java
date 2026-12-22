@@ -13,24 +13,46 @@ public final class GorillaClient implements ClientModInitializer {
     public static final String MOD_ID = "gorilla_client";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
     private static KeyBinding openMenuKey;
+    private static KeyBinding zoomKey;
+    private static boolean zoomApplied;
+    private static int previousFov = 70;
 
     @Override
     public void onInitializeClient() {
         FeatureRegistry.registerDefaults();
+        ClientConfig.load();
+        HudOverlay.register();
+
         openMenuKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.gorilla_client.open_menu",
-                InputUtil.Type.KEYSYM,
-                GLFW.GLFW_KEY_RIGHT_SHIFT,
-                "category.gorilla_client"
+                "key.gorilla_client.open_menu", InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_RIGHT_SHIFT, "category.gorilla_client"
+        ));
+        zoomKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.gorilla_client.zoom", InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_C, "category.gorilla_client"
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            CpsCounter.tick(client);
             while (openMenuKey.wasPressed()) {
                 if (client.currentScreen == null) {
                     client.setScreen(new GorillaScreen());
                 } else if (client.currentScreen instanceof GorillaScreen) {
                     client.setScreen(null);
                 }
+            }
+
+            boolean shouldZoom = client.player != null && client.currentScreen == null
+                    && FeatureRegistry.enabled("zoom") && zoomKey.isPressed();
+            if (shouldZoom && !zoomApplied) {
+                previousFov = client.options.getFov().getValue();
+                zoomApplied = true;
+            }
+            if (shouldZoom) {
+                client.options.getFov().setValue(30);
+            } else if (zoomApplied) {
+                client.options.getFov().setValue(previousFov);
+                zoomApplied = false;
             }
         });
 
