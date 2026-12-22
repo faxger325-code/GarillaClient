@@ -2,7 +2,7 @@ name: Build Windows Launcher
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, 'feature/**' ]
     paths:
       - "launcher/**"
       - ".github/workflows/launcher.yml"
