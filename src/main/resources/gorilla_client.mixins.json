@@ -12,7 +12,8 @@
     "MouseMixin",
     "BlockOverlayMixin",
     "PlayerEntityRendererMixin",
-    "ClientPlayNetworkHandlerMixin"
+    "ClientPlayNetworkHandlerMixin",
+    "InGameOverlayRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
