@@ -7,7 +7,7 @@
   "client": [
     "InGameHudMixin",
     "LightmapTextureManagerMixin",
-    "WorldRendererMixin",
+    "FogRendererMixin",
     "HeldItemRendererMixin",
     "CameraMixin",
     "MouseMixin",
