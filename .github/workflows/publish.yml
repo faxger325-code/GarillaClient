@@ -29,10 +29,10 @@ jobs:
           name: client
           path: build/libs/*.jar
       - name: Publish release
-        if: github.event_name == 'workflow_dispatch'
+        if: success()
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.tag }}
+          TAG: v0.1.${{ github.run_number }}
         run: |
           gh release create "$TAG" build/libs/gorilla-client-0.1.0.jar --target "$GITHUB_SHA" --title "$TAG" --notes "Fabric client for Minecraft 1.21.11"
       - uses: actions/configure-pages@v5
