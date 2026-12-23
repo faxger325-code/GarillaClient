@@ -36,6 +36,8 @@ jobs:
         run: |
           gh release create "$TAG" build/libs/gorilla-client-0.1.0.jar --target "$GITHUB_SHA" --title "$TAG" --notes "Fabric client for Minecraft 1.21.11"
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
