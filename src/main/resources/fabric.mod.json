@@ -1,18 +1,16 @@
 {
   "schemaVersion": 1,
-  "id": "gorilla_client",
-  "version": "${version}",
+  "id": "gorillaclient",
+  "version": "0.1.0",
   "name": "Gorilla Client",
-  "description": "A standalone client-side visual and quality-of-life client for Minecraft 1.21.11.",
-  "authors": ["Gorilla Team"],
-  "license": "All-Rights-Reserved",
   "environment": "client",
   "entrypoints": {
-    "client": ["dev.gorilla.client.GorillaClient"]
+    "client": [
+      "dev.gorilla.Gorilla"
+    ]
   },
-  "mixins": ["gorilla_client.mixins.json"],
   "depends": {
-    "fabricloader": ">=0.18.1",
+    "fabricloader": ">=0.18.4",
     "minecraft": "1.21.11",
     "java": ">=21",
     "fabric-api": "*"
